@@ -1,0 +1,53 @@
+name: Estadísticas del perfil
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # todos los días, 06:00 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # STATS_TOKEN (opcional): un token personal con permiso de lectura para contar también los repos privados.
+      # Sin él se usa el token del workflow, que solo ve lo público.
+      - name: Generar assets/stats.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
+        run: python3 scripts/build_stats.py
+
+      # La serpiente que se come tu calendario de contribuciones, con los colores del README
+      - name: Generar assets/snake.svg
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: assets/snake.svg?color_snake=#171412&color_dots=#ebe5da,#ffc9bd,#ff9a85,#ff6e52,#ff4829
+
+      - name: Guardar cambios
+        run: |
+          git add -N assets/snake.svg 2>/dev/null || true
+          if git diff --quiet -- assets/stats.svg assets/snake.svg; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats.svg assets/snake.svg
+          git commit -m "Actualiza estadísticas del perfil"
+          git push

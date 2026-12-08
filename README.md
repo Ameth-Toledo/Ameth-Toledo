@@ -1,10 +1,9 @@
-<img 
-  src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=00FFFF&center=false&vCenter=true&multiline=true&width=700&lines=¡Hola!+Soy+Ameth+👋;Desarrollador+Front-End+%7C+Fullstack+Jr;Apasionado+por+la+tecnología+web+moderna+⚡;¡Construyamos+algo+increíble+juntos!+🚀" 
-  alt="Typing SVG"
-  style="height: 250px; margin-top: -100px;" 
-/>
+<p align="center">
+  <a href="https://www.amethdev.com/"><img src="assets/hero.svg" width="100%" alt="Ameth Toledo — FullStack Developer / Angular / Go" /></a>
+</p>
 
-###
+<img src="assets/label-sobre-mi.svg" width="100%" alt="Sobre mí" />
+
 <p align="left">
   Me apasiona construir aplicaciones web atractivas y escalables.<br />
   Me especializo en desarrollo Front-End utilizando frameworks modernos como <strong>React</strong>, <strong>Angular</strong>, <strong>Vue</strong> y <strong>Astro</strong>, aunque también disfruto y comprendo el mundo del Back-End.<br />
@@ -14,71 +13,74 @@
   Ya sea magia en el Front-End o lógica en el Back-End, ¡me entrego al 100%! — y siempre programando con 💙 desde Chiapas 🇲🇽.
 </p>
 
-###
+<img src="assets/label-proyectos.svg" width="100%" alt="Proyectos" />
 
-<br clear="both">
+<p align="center">
+  <a href="https://github.com/Ameth-Toledo/ato-core-init"><img src="assets/project-ato-core-init.svg" width="32%" alt="ato-core-init" /></a>
+  <a href="https://github.com/Ameth-Toledo/fermest_web"><img src="assets/project-nich-ka.svg" width="32%" alt="Nich-Ká" /></a>
+  <a href="https://github.com/Ameth-Toledo/FreeGardenFront"><img src="assets/project-freegarden.svg" width="32%" alt="FreeGarden" /></a>
+  <a href="https://github.com/Ameth-Toledo/fermest"><img src="assets/project-fermest.svg" width="32%" alt="FermEST" /></a>
+  <a href="https://github.com/Ameth-Toledo/framearch"><img src="assets/project-framearch.svg" width="32%" alt="framearch" /></a>
+  <a href="https://github.com/Ameth-Toledo/Software-EST"><img src="assets/project-est-software.svg" width="32%" alt="EST Software" /></a>
+</p>
 
-<div align="left">
-  <img src="https://github-readme-stats.vercel.app/api?username=Ameth-Toledo&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=true&count_private=true&disable_animations=false&theme=dracula&locale=en&hide_border=false" height="183" alt="stats graph"  />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=Ameth-Toledo&locale=en&hide_title=false&layout=compact&card_width=320&langs_count=5&theme=dracula&hide_border=false" height="150" alt="languages graph"  />
-</div>
+<p align="center">
+  <sub>Demos: <a href="https://www.nich-ka.space/">Nich-Ká</a> · <a href="https://fermest-three.vercel.app/">FermEST</a> · <a href="https://est-software-eta.vercel.app/">EST Software</a> &nbsp;|&nbsp; npm: <a href="https://www.npmjs.com/package/ato-core-init">ato-core-init</a> · <a href="https://www.npmjs.com/package/framearch">framearch</a></sub>
+</p>
 
-###
-
-<h3 align="left">Lenguajes y Herramientas</h3>
+<img src="assets/label-stack.svg" width="100%" alt="Stack" />
 
 <p align="left"><strong>Lenguajes</strong></p>
 <p align="left">
-  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=js,ts,py,java,go,cpp,cs&theme=dark" alt="lenguajes" /></a>
+  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=ts,js,go,java,py,kotlin,cpp,cs&theme=light" alt="ts,js,go,java,py,kotlin,cpp,cs" /></a>
 </p>
 
-<p align="left"><strong>Front-End</strong></p>
+<p align="left"><strong>Front-End y Móvil</strong></p>
 <p align="left">
-  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=html,css,react,angular&theme=dark" alt="front-end" /></a>
+  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=angular,react,vue,html,css,flutter&theme=light" alt="angular,react,vue,html,css,flutter" /></a>
 </p>
 
 <p align="left"><strong>Back-End y Bases de Datos</strong></p>
 <p align="left">
-  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=fastapi,dotnet,mysql,aws,docker&theme=dark" alt="back-end" /></a>
+  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=nodejs,fastapi,dotnet,mysql,postgres,aws,docker&theme=light" alt="nodejs,fastapi,dotnet,mysql,postgres,aws,docker" /></a>
 </p>
 
 <p align="left"><strong>Herramientas</strong></p>
 <p align="left">
-  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=github,linux,npm,arduino,ps&theme=dark" alt="herramientas" /></a>
+  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=github,linux,npm,arduino,ps&theme=light" alt="github,linux,npm,arduino,ps" /></a><img src="assets/icons/coreldraw.svg" height="48" alt="CorelDRAW" />
 </p>
 
-###
+<img src="assets/label-certificaciones.svg" width="100%" alt="Certificaciones" />
 
-<img align="right" height="150" src="https://64.media.tumblr.com/2bcc231253fd022eb2690ecf35acc4cc/f8927724f78e095f-bf/s1280x1920/50d303f64e843d3c4cd7c102ba74a1e1636b911f.gif"  />
+| Certificación | Año |
+| :-- | :-: |
+| [AWS Academy Cloud Architecting](https://www.amethdev.com/assets/pdf/AWS_Academy_Graduate___AWS_Academy_Cloud_Architecting.pdf) | 2024 |
+| [AWS Academy Cloud Developing](https://www.amethdev.com/assets/pdf/AWS_Academy_Graduate___AWS_Academy_Cloud_Developing.pdf) | 2024 |
+| [AWS Academy Cloud Foundations](https://www.amethdev.com/assets/pdf/AWS_Academy_Graduate___AWS_Academy_Cloud_Foundations.pdf) | 2024 |
+| [Introducción a Ciberseguridad](https://www.amethdev.com/assets/pdf/Introducci%C3%B3n%20a%20Ciberseguridad.pdf) | 2024 |
+| [Gestión de Amenazas Cibernéticas](https://www.amethdev.com/assets/pdf/Gestion_de_amenazas_ciberneticas.pdf) | 2024 |
+| [Networking Basics](https://www.amethdev.com/assets/pdf/NetworkingBasics.pdf) | 2024 |
+| [Sistemas Operativos](https://www.amethdev.com/assets/pdf/SistemasOperativos.pdf) | 2024 |
+| [UI/UX Diseño](https://www.amethdev.com/assets/pdf/UI-UXCertificado.pdf) | 2024 |
 
-###
-<h3 align="left">Conéctate conmigo:</h3>
+<img src="assets/label-estadisticas.svg" width="100%" alt="Estadísticas" />
 
-<div align="left">
-  <a href="https://www.facebook.com/ameth.toledo.2025/" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/facebook/default.svg" width="52" height="40" alt="facebook logo" />
-  </a>
-  <a href="https://www.instagram.com/ameth_toled?utm_source=qr&igsh=enNjNXdpZ21mbjBn" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/768px-Instagram_logo_2016.svg.png" width="52" height="40" alt="instagram logo" />
-  </a>
-  <a href="https://www.linkedin.com/feed/?trk=sem-ga_campid.19001150288_asid.143806640876_crid.694479389938_kw.linkedin_d.c_tid.kwd-148086543_n.g_mt.e_geo.9143153" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/linkedin/default.svg" width="52" height="40" alt="linkedin logo" />
-  </a>
-  <a href="https://www.paypal.com/paypalme/my/settings" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/paypal/default.svg" width="52" height="40" alt="paypal logo" />
-  </a>
-  <a href="https://wa.me/529613037813" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/whatsapp/default.svg" width="52" height="40" alt="whatsapp logo" />
-  </a>
-  <a href="mailto:233363@ids.upchiapas.edu.mx">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/gmail/default.svg" width="52" height="40" alt="gmail logo" />
-  </a>
-</div>
+<p align="center">
+  <img src="assets/stats.svg" width="100%" alt="Estadísticas de GitHub: contribuciones, commits, repositorios y lenguajes principales" />
+</p>
 
-###
+<img src="assets/label-conecta.svg" width="100%" alt="Conecta conmigo" />
+
+<p align="left">
+  <a href="https://www.amethdev.com/" target="_blank"><img src="assets/social-portafolio.svg" height="40" alt="Portafolio" /></a>
+  <a href="https://www.amethdev.com/assets/pdf/CV-AmethToledo.pdf" target="_blank"><img src="assets/social-cv.svg" height="40" alt="CV" /></a>
+  <a href="https://www.linkedin.com/in/ameth-de-jes%C3%BAs-m%C3%A9ndez-toledo/" target="_blank"><img src="assets/social-linkedin.svg" height="40" alt="LinkedIn" /></a>
+  <a href="https://wa.me/529613037813" target="_blank"><img src="assets/social-whatsapp.svg" height="40" alt="WhatsApp" /></a>
+  <a href="mailto:shakerzest@gmail.com" target="_blank"><img src="assets/social-email.svg" height="40" alt="Email" /></a>
+  <a href="https://www.instagram.com/ameth_toled?utm_source=qr&igsh=enNjNXdpZ21mbjBn" target="_blank"><img src="assets/social-instagram.svg" height="40" alt="Instagram" /></a>
+  <a href="https://www.facebook.com/ameth.toledo.2025/" target="_blank"><img src="assets/social-facebook.svg" height="40" alt="Facebook" /></a>
+</p>
+
 <br clear="both">
 
-<img src="https://github.com/Platane/snk/raw/output/github-contribution-grid-snake.svg" alt="Snake animation" />
-
-###
-
+<img src="assets/snake.svg" width="100%" alt="Serpiente comiéndose mi calendario de contribuciones" />
