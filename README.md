@@ -38,7 +38,7 @@
 
 <p align="left"><strong>Back-End y Bases de Datos</strong></p>
 <p align="left">
-  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=nodejs,fastapi,dotnet,mysql,postgres,aws,docker&theme=light" alt="nodejs,fastapi,dotnet,mysql,postgres,aws,docker" /></a>
+  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=nodejs,fastapi,dotnet,mysql,postgres,aws,docker,postman&theme=light" alt="nodejs,fastapi,dotnet,mysql,postgres,aws,docker,postman" /></a>
 </p>
 
 <p align="left"><strong>Herramientas</strong></p>
