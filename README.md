@@ -28,7 +28,7 @@
 
 <p align="left"><strong>Lenguajes</strong></p>
 <p align="left">
-  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=ts,js,go,java,py,kotlin,cpp,cs&theme=light" alt="ts,js,go,java,py,kotlin,cpp,cs" /></a>
+  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=ts,js,go,java,py,kotlin,dart,cpp,cs&theme=light" alt="ts,js,go,java,py,kotlin,dart,cpp,cs" /></a>
 </p>
 
 <p align="left"><strong>Front-End y Móvil</strong></p>
