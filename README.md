@@ -4,13 +4,8 @@
 
 <img src="assets/label-sobre-mi.svg" width="100%" alt="Sobre mí" />
 
-<p align="left">
-  Me apasiona construir aplicaciones web atractivas y escalables.<br />
-  Me especializo en desarrollo Front-End utilizando frameworks modernos como <strong>React</strong>, <strong>Angular</strong>, <strong>Vue</strong> y <strong>Astro</strong>, aunque también disfruto y comprendo el mundo del Back-End.<br />
-  Me considero un <strong>Desarrollador Full Stack Junior</strong> que ama aprender y explorar nuevas tecnologías.<br /><br />
-  Actualmente estudio <strong>Ingeniería en Software</strong> en la <strong>Universidad Politécnica de Chiapas</strong> y siempre estoy en busca de oportunidades para crecer profesionalmente y colaborar en proyectos emocionantes.<br />
-  Disfruto convertir ideas en experiencias digitales reales y siempre busco escribir código limpio, eficiente y mantenible. ✨<br /><br />
-  Ya sea magia en el Front-End o lógica en el Back-End, ¡me entrego al 100%! — y siempre programando con 💙 desde Chiapas 🇲🇽.
+<p align="center">
+  <img src="assets/about.svg" width="100%" alt="Me apasiona construir aplicaciones web atractivas y escalables. Me especializo en desarrollo Front-End con React, Angular, Vue y Astro, y estudio Ingeniería en Software en la Universidad Politécnica de Chiapas." />
 </p>
 
 <img src="assets/label-proyectos.svg" width="100%" alt="Proyectos" />

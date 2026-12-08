@@ -142,7 +142,7 @@ def svg(d):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Estadísticas de GitHub de {E(LOGIN)}: {d['contributions']} contribuciones en el último año">
 <title>Estadísticas de GitHub</title>
-<style>{fonts("Inter", "Figtree", "Plex")}{BASE_CSS}</style>
+<style>{fonts("Inter", "Poppins", "Plex")}{BASE_CSS}</style>
 <rect width="{W}" height="{H}" rx="18" fill="{PAGE}"/>
 {head}{nums}{langs}{grid}
 </svg>'''

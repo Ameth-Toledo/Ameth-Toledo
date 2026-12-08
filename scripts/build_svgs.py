@@ -54,6 +54,19 @@ PROJECTS = [
      'github': 'https://github.com/Ameth-Toledo/Software-EST', 'extra': ('web', 'https://est-software-eta.vercel.app/')},
 ]
 
+# Sobre mí: **texto** sale resaltado. La primera frase va grande a la izquierda.
+ABOUT_LEAD = 'Me apasiona construir aplicaciones web atractivas y escalables.'
+ABOUT = [
+    'Me especializo en desarrollo Front-End utilizando frameworks modernos como **React**, **Angular**, **Vue** y '
+    '**Astro**, aunque también disfruto y comprendo el mundo del Back-End. Me considero un '
+    '**Desarrollador Full Stack Junior** que ama aprender y explorar nuevas tecnologías.',
+    'Actualmente estudio **Ingeniería en Software** en la **Universidad Politécnica de Chiapas** y siempre estoy en '
+    'busca de oportunidades para crecer profesionalmente y colaborar en proyectos emocionantes. Disfruto convertir '
+    'ideas en experiencias digitales reales y siempre busco escribir código limpio, eficiente y mantenible. ✨',
+]
+ABOUT_CLOSE = 'Ya sea magia en el Front-End o lógica en el Back-End, ¡me entrego al 100%! — y siempre programando con 💙 desde Chiapas 🇲🇽'
+ABOUT_H = 430
+
 LETTER = {
     'eyebrow': 'Una carta al mañana',
     'greeting': 'Querido mañana,',
@@ -80,21 +93,22 @@ def b64(path):
     return base64.b64encode(path.read_bytes()).decode()
 
 
-FONT_FILES = {'Inter': ('Inter.woff2', '900'), 'Figtree': ('Figtree.woff2', '300 600'),
-              'Plex': ('IBMPlexMono.woff2', '400')}
+FONT_FILES = {'Inter': [('Inter.woff2', '900')],
+              'Poppins': [(f'Poppins-{w}.woff2', w) for w in ('300', '400', '500', '600')],
+              'Plex': [('IBMPlexMono.woff2', '400')]}
 
 
 def fonts(*names):
     out = []
     for n in names:
-        f, wt = FONT_FILES[n]
+      for f, wt in FONT_FILES[n]:
         out.append(f"@font-face{{font-family:'{n}';font-weight:{wt};src:url(data:font/woff2;base64,{b64(SCRIPTS / 'fonts' / f)}) format('woff2')}}")
     return '\n'.join(out)
 
 
 BASE_CSS = f"""
 .d{{font-family:'Inter',system-ui,sans-serif;font-weight:900}}
-.s{{font-family:'Figtree',system-ui,sans-serif}}
+.s{{font-family:'Poppins',system-ui,sans-serif}}
 .m{{font-family:'Plex',ui-monospace,monospace}}
 .up{{text-transform:uppercase}}
 """
@@ -180,7 +194,10 @@ def hero():
     cap = 0.727
     first_base = first_top + first_size * cap
     last_base = last_top + last_size * cap
-    px, py, pw, ph = 388, 172, 464, 628   # retrato recortado (sin fondo), parado en el borde inferior
+    # Retrato recortado (sin fondo) como busto: la fila 430 de 720 de la foto cae justo en el borde inferior
+    scale = (H - 250) / 432
+    pw, ph = 528 * scale, 720 * scale
+    px, py = 626 - pw / 2, 250
 
     def name(fill, stroke=None):
         st = f' stroke="{stroke}" stroke-width="2.2" stroke-linejoin="round"' if stroke else ''
@@ -233,7 +250,9 @@ def hero():
         '<feComponentTransfer><feFuncR type="table" tableValues="1 0.97"/><feFuncG type="table" tableValues="0.28 0.94"/>'
         '<feFuncB type="table" tableValues="0.16 0.9"/></feComponentTransfer></filter>')
     photo = lambda f: (f'<image href="data:image/webp;base64,{portrait}" x="{px}" y="{py}" width="{pw}" height="{ph}" '
-                       f'preserveAspectRatio="xMidYMax meet" filter="url(#{f})"/>')
+                       f'preserveAspectRatio="none" filter="url(#{f})"/>')
+    # La foto original toca los bordes a partir de los hombros (61% de su altura): se acerca como busto para que
+    # esa parte quede por debajo del borde inferior y no se vea el corte
     portrait_g = f'<g opacity="0">{rise(ENTER + 0.25, 1.2, 40)}{photo("duo")}</g>'
 
     # --- reflector de tinta: dentro del círculo el nombre queda en contorno naranja y la foto en tinta naranja
@@ -370,7 +389,7 @@ def hero():
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H - TOP}" viewBox="0 {TOP} {W} {H - TOP}" role="img" aria-label="{BRAND} {LAST.title()}: {", ".join(ROLES)}">
 <title>{FIRST} {LAST} | {" / ".join(ROLES)}</title>
 <style>
-{fonts("Inter", "Figtree", "Plex")}
+{fonts("Inter", "Poppins", "Plex")}
 {BASE_CSS}
 </style>
 <defs>{filters}<clipPath id="page"><rect y="{TOP}" width="{W}" height="{H - TOP}" rx="18"/></clipPath></defs>
@@ -401,7 +420,7 @@ def project_card(p, i):
     links_svg = ''.join(f'<tspan dx="{0 if k == 0 else 18}">{E(l)} ↗</tspan>' for k, l in enumerate(links))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{E(p['title'])}: {E(p['desc'])}">
 <title>{E(p['title'])}</title>
-<style>{fonts("Inter", "Figtree", "Plex")}{BASE_CSS}</style>
+<style>{fonts("Inter", "Poppins", "Plex")}{BASE_CSS}</style>
 <defs><clipPath id="shot"><rect x="20" y="46" width="380" height="214" rx="8"/></clipPath></defs>
 <rect width="{w}" height="{h}" rx="16" fill="{PAPER}"/>
 <text x="20" y="30" class="m" font-size="10.5" letter-spacing="1.2" fill="{MUTED}">0{i + 1} / 0{n}</text>
@@ -417,6 +436,37 @@ def project_card(p, i):
 <text x="20" y="410" class="m up" font-size="11" letter-spacing="1.3" fill="{INK}">{links_svg}</text>
 <circle cx="386" cy="406" r="14" fill="{INK}"/>
 <path d="M381 411 L391 401 M384 401 H391 V408" stroke="{PAGE}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</svg>'''
+
+
+def about_svg():
+    """Sobre mí en Poppins. El texto va en un foreignObject para que el navegador lo acomode en líneas."""
+    import re
+    w, h = 1280, ABOUT_H
+    rich = lambda t: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', E(t))
+    paras = ''.join(f'<p>{rich(t)}</p>' for t in ABOUT)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Sobre mí: {E(ABOUT_LEAD)}">
+<title>Sobre mí</title>
+<style>{fonts("Poppins", "Plex")}
+.wrap{{font-family:'Poppins',system-ui,sans-serif;color:{INK};display:flex;gap:64px;padding:44px 44px 0;box-sizing:border-box;width:{w}px;height:{h}px}}
+.lead{{flex:0 0 400px}}
+.lead h2{{margin:0;font-size:33px;line-height:1.22;font-weight:500;letter-spacing:-0.5px}}
+.lead .rule{{width:52px;height:2px;background:{ACCENT};margin:28px 0 18px}}
+.lead .where{{font-family:'Plex',ui-monospace,monospace;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:{MUTED}}}
+.lead .where i{{font-style:normal;color:{ACCENT}}}
+.body{{flex:1}}
+.body p{{margin:0 0 18px;font-size:16.5px;line-height:1.75;font-weight:300;color:#4a4542}}
+.body b{{font-weight:500;color:{INK}}}
+.body .close{{margin-top:26px;padding-top:20px;border-top:1px solid rgba(23,20,18,.12);font-weight:500;color:{INK};font-size:17px}}
+.emoji{{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}}
+</style>
+<rect width="{w}" height="{h}" rx="18" fill="{PAGE}"/>
+<foreignObject x="0" y="0" width="{w}" height="{h}">
+<div xmlns="http://www.w3.org/1999/xhtml" class="wrap">
+<div class="lead"><h2>{E(ABOUT_LEAD)}</h2><div class="rule"></div><div class="where">Based in <i>/</i> Chiapas, México</div></div>
+<div class="body">{paras}<p class="close">{E(ABOUT_CLOSE)}</p></div>
+</div>
+</foreignObject>
 </svg>'''
 
 
@@ -447,7 +497,7 @@ def social_svg(label):
 
 def main():
     ASSETS.mkdir(exist_ok=True)
-    out = {'hero.svg': hero()}
+    out = {'hero.svg': hero(), 'about.svg': about_svg()}
     for i, p in enumerate(PROJECTS):
         out[f'project-{p["slug"]}.svg'] = project_card(p, i)
     for key, (num, text) in LABELS.items():
