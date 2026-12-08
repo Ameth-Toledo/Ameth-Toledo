@@ -48,16 +48,16 @@
 
 <img src="assets/label-certificaciones.svg" width="100%" alt="Certificaciones" />
 
-| Certificación | Año |
-| :-- | :-: |
-| [AWS Academy Cloud Architecting](https://www.amethdev.com/assets/pdf/AWS_Academy_Graduate___AWS_Academy_Cloud_Architecting.pdf) | 2024 |
-| [AWS Academy Cloud Developing](https://www.amethdev.com/assets/pdf/AWS_Academy_Graduate___AWS_Academy_Cloud_Developing.pdf) | 2024 |
-| [AWS Academy Cloud Foundations](https://www.amethdev.com/assets/pdf/AWS_Academy_Graduate___AWS_Academy_Cloud_Foundations.pdf) | 2024 |
-| [Introducción a Ciberseguridad](https://www.amethdev.com/assets/pdf/Introducci%C3%B3n%20a%20Ciberseguridad.pdf) | 2024 |
-| [Gestión de Amenazas Cibernéticas](https://www.amethdev.com/assets/pdf/Gestion_de_amenazas_ciberneticas.pdf) | 2024 |
-| [Networking Basics](https://www.amethdev.com/assets/pdf/NetworkingBasics.pdf) | 2024 |
-| [Sistemas Operativos](https://www.amethdev.com/assets/pdf/SistemasOperativos.pdf) | 2024 |
-| [UI/UX Diseño](https://www.amethdev.com/assets/pdf/UI-UXCertificado.pdf) | 2024 |
+<p align="center">
+  <a href="https://www.amethdev.com/assets/pdf/Gestion_de_amenazas_ciberneticas.pdf"><img src="assets/cert-amenazas.svg" width="24%" alt="Administración de Amenazas Cibernéticas — Cisco Networking Academy" /></a>
+  <a href="https://www.amethdev.com/assets/pdf/Introducci%C3%B3n%20a%20Ciberseguridad.pdf"><img src="assets/cert-ciberseguridad.svg" width="24%" alt="Introducción a Ciberseguridad — Cisco Networking Academy" /></a>
+  <a href="https://www.amethdev.com/assets/pdf/SistemasOperativos.pdf"><img src="assets/cert-sistemas-operativos.svg" width="24%" alt="Operating Systems Basics — Cisco Networking Academy" /></a>
+  <a href="https://www.amethdev.com/assets/pdf/NetworkingBasics.pdf"><img src="assets/cert-networking.svg" width="24%" alt="Networking Basics — Cisco Networking Academy" /></a>
+  <a href="https://www.amethdev.com/assets/pdf/AWS_Academy_Graduate___AWS_Academy_Cloud_Architecting.pdf"><img src="assets/cert-cloud-architecting.svg" width="24%" alt="Cloud Architecting — AWS Academy Graduate" /></a>
+  <a href="https://www.amethdev.com/assets/pdf/AWS_Academy_Graduate___AWS_Academy_Cloud_Developing.pdf"><img src="assets/cert-cloud-developing.svg" width="24%" alt="Cloud Developing — AWS Academy Graduate" /></a>
+  <a href="https://www.amethdev.com/assets/pdf/UI-UXCertificado.pdf"><img src="assets/cert-ux.svg" width="24%" alt="Diseño de Experiencia del Usuario (UX) — Google Career Certificates" /></a>
+  <a href="https://www.amethdev.com/assets/pdf/AWS_Academy_Graduate___AWS_Academy_Cloud_Foundations.pdf"><img src="assets/cert-cloud-foundations.svg" width="24%" alt="Cloud Foundations — AWS Academy Graduate" /></a>
+</p>
 
 <img src="assets/label-estadisticas.svg" width="100%" alt="Estadísticas" />
 

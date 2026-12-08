@@ -54,6 +54,28 @@ PROJECTS = [
      'github': 'https://github.com/Ameth-Toledo/Software-EST', 'extra': ('web', 'https://est-software-eta.vercel.app/')},
 ]
 
+# Certificaciones (datos tomados de cada PDF en amethdev.com), de la más reciente a la más antigua
+CERT_PDF = 'https://www.amethdev.com/assets/pdf/'
+CERTS = [
+    {'slug': 'amenazas', 'issuer': 'Cisco', 'program': 'Networking Academy', 'title': 'Administración de Amenazas Cibernéticas',
+     'detail': 'Curso completado', 'date': (2026, 5), 'file': 'Gestion_de_amenazas_ciberneticas.pdf'},
+    {'slug': 'ciberseguridad', 'issuer': 'Cisco', 'program': 'Networking Academy', 'title': 'Introducción a Ciberseguridad',
+     'detail': 'Curso completado', 'date': (2026, 5), 'file': 'Introducci%C3%B3n%20a%20Ciberseguridad.pdf'},
+    {'slug': 'sistemas-operativos', 'issuer': 'Cisco', 'program': 'Networking Academy', 'title': 'Operating Systems Basics',
+     'detail': 'Curso completado', 'date': (2025, 9), 'file': 'SistemasOperativos.pdf'},
+    {'slug': 'networking', 'issuer': 'Cisco', 'program': 'Networking Academy', 'title': 'Networking Basics',
+     'detail': 'Curso completado', 'date': (2025, 3), 'file': 'NetworkingBasics.pdf'},
+    {'slug': 'cloud-architecting', 'issuer': 'AWS', 'program': 'Academy Graduate', 'title': 'Cloud Architecting',
+     'detail': '60 horas', 'date': (2025, 3), 'file': 'AWS_Academy_Graduate___AWS_Academy_Cloud_Architecting.pdf'},
+    {'slug': 'cloud-developing', 'issuer': 'AWS', 'program': 'Academy Graduate', 'title': 'Cloud Developing',
+     'detail': '40 horas', 'date': (2024, 12), 'file': 'AWS_Academy_Graduate___AWS_Academy_Cloud_Developing.pdf'},
+    {'slug': 'ux', 'issuer': 'Google', 'program': 'Career Certificates', 'title': 'Diseño de Experiencia del Usuario (UX)',
+     'detail': '7 cursos', 'date': (2024, 8), 'file': 'UI-UXCertificado.pdf'},
+    {'slug': 'cloud-foundations', 'issuer': 'AWS', 'program': 'Academy Graduate', 'title': 'Cloud Foundations',
+     'detail': '20 horas', 'date': (2023, 10), 'file': 'AWS_Academy_Graduate___AWS_Academy_Cloud_Foundations.pdf'},
+]
+MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+
 # Sobre mí: **texto** sale resaltado. La primera frase va grande a la izquierda.
 ABOUT_LEAD = 'Me apasiona construir aplicaciones web atractivas y escalables.'
 ABOUT = [
@@ -473,6 +495,32 @@ def about_svg(dark):
 </svg>'''
 
 
+def cert_svg(c, i):
+    """Tarjeta tipo diploma: emisor, sello con el año que gira lento, título, detalle y fecha."""
+    w, h = 300, 230
+    year, month = c['date']
+    title = textwrap.wrap(c['title'], 22)
+    stamp_cx, stamp_cy = 252, 50
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{E(c['title'])}, {E(c['issuer'])} {E(c['program'])}, {MESES[month - 1]} {year}">
+<title>{E(c['title'])}</title>
+<style>{fonts("Inter", "Poppins", "Plex")}{BASE_CSS}</style>
+<rect width="{w}" height="{h}" rx="14" fill="{PAPER}"/>
+<rect x="8" y="8" width="{w - 16}" height="{h - 16}" rx="9" fill="none" stroke="{INK}" stroke-opacity=".12" stroke-dasharray="3 4"/>
+<text x="24" y="40" class="d up" font-size="15" letter-spacing="0.6" fill="{INK}">{E(c['issuer'])}</text>
+<text x="24" y="58" class="m up" font-size="9.5" letter-spacing="1.3" fill="{MUTED}">{E(c['program'])}</text>
+<g transform="rotate(12 {stamp_cx} {stamp_cy})">
+<g><animateTransform attributeName="transform" type="rotate" from="0 {stamp_cx} {stamp_cy}" to="360 {stamp_cx} {stamp_cy}" dur="{24 + i * 2}s" repeatCount="indefinite"/>
+<circle cx="{stamp_cx}" cy="{stamp_cy}" r="27" fill="none" stroke="{ACCENT}" stroke-width=".9" stroke-dasharray="2 3"/></g>
+<circle cx="{stamp_cx}" cy="{stamp_cy}" r="22" fill="none" stroke="{ACCENT}" stroke-width="1.6"/>
+<text x="{stamp_cx}" y="{stamp_cy + 5}" text-anchor="middle" class="d" font-size="13" letter-spacing="0.4" fill="{ACCENT}">{year}</text></g>
+{''.join(f'<text x="24" y="{112 + k * 25}" class="s" font-size="19" font-weight="600" letter-spacing="-0.2" fill="{INK}">{E(l)}</text>' for k, l in enumerate(title))}
+<rect x="24" y="176" width="252" height="1" fill="{INK}" opacity=".1"/>
+<text x="24" y="203" class="m up" font-size="10.5" letter-spacing="1.2" fill="{INK}">{E(c['detail'])}<tspan fill="{ACCENT}"> / </tspan><tspan fill="{MUTED}">{MESES[month - 1]} {year}</tspan></text>
+<circle cx="264" cy="199" r="13" fill="{INK}"/>
+<path d="M259.5 203.5 L268.5 194.5 M262 194.5 H268.5 V201" stroke="{PAGE}" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+</svg>'''
+
+
 def label_svg(num, text):
     w, h = 1280, 64
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{E(text)}">
@@ -503,6 +551,8 @@ def main():
     out = {'hero.svg': hero(), 'about-dark.svg': about_svg(True), 'about-light.svg': about_svg(False)}
     for i, p in enumerate(PROJECTS):
         out[f'project-{p["slug"]}.svg'] = project_card(p, i)
+    for i, c in enumerate(CERTS):
+        out[f'cert-{c["slug"]}.svg'] = cert_svg(c, i)
     for key, (num, text) in LABELS.items():
         out[f'label-{key}.svg'] = label_svg(num, text)
     for s in SOCIALS:
