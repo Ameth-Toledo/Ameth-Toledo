@@ -89,6 +89,9 @@ ABOUT = [
 ABOUT_CLOSE = 'Ya sea magia en el Front-End o lógica en el Back-End, ¡me entrego al 100%! — y siempre programando con 💙 desde Chiapas 🇲🇽'
 ABOUT_H = 430
 
+# Portada: True pone tu foto (scripts/portrait.webp) delante del nombre y la carta vuelve a la esquina derecha
+SHOW_PORTRAIT = False
+
 LETTER = {
     'eyebrow': 'Una carta al mañana',
     'greeting': 'Querido mañana,',
@@ -334,20 +337,24 @@ def hero():
     label = (f'<g opacity="0">{rise(ENTER + 0.4)}<text x="{fx}" y="{fy - 8}" class="s up" font-size="10.5" font-weight="600" '
              f'letter-spacing="2.4" fill="{MUTED}">Proyectos recientes</text></g>')
 
-    # --- carta al mañana (abajo a la derecha)
+    # --- carta al mañana: abajo a la derecha con foto; sin foto ocupa todo el ancho junto a la intro
     L = LETTER
-    lx, ly = 862, 536
+    if SHOW_PORTRAIT:
+        lx, ly, sw, fs, l1y, l2y, tilt = 862, 536, 380, 17, 127, 157, -1.4
+    else:
+        lx, ly, sw, fs, l1y, l2y, tilt = 400, 520, 840, 31, 140, 186, -0.8
     msgs = L['messages']
     m_slot = 6.0
     m_cyc = m_slot * len(msgs)
-    lw = 330
-    letter = (f'<g transform="rotate(-1.4 {lx + 190} {ly + 140})">'
-              f'<rect x="{lx + 4}" y="{ly + 12}" width="380" height="300" rx="4" fill="{INK}" opacity=".10"/>'
-              f'<rect x="{lx}" y="{ly}" width="380" height="300" rx="4" fill="#fbf9f5"/>'
-              + ''.join(f'<rect x="{lx + 24}" y="{ly + 132 + k * 30}" width="330" height="1" fill="{INK}" opacity=".07"/>' for k in range(5))
+    rule_w = sw - 50
+    line_w = lambda t: min(rule_w, len(t) * fs * 0.56 + 6)   # ancho aproximado de la línea escrita (Poppins)
+    letter = (f'<g transform="rotate({tilt} {lx + sw / 2} {ly + 140})">'
+              f'<rect x="{lx + 4}" y="{ly + 12}" width="{sw}" height="300" rx="4" fill="{INK}" opacity=".10"/>'
+              f'<rect x="{lx}" y="{ly}" width="{sw}" height="300" rx="4" fill="#fbf9f5"/>'
+              + ''.join(f'<rect x="{lx + 24}" y="{ly + l1y + 6 + k * (l2y - l1y)}" width="{rule_w}" height="1" fill="{INK}" opacity=".07"/>' for k in range(5))
               + f'<text x="{lx + 24}" y="{ly + 34}" class="s up" font-size="10.5" font-weight="600" letter-spacing="2.4" fill="{MUTED}">{E(L["eyebrow"])}</text>'
               f'<text x="{lx + 24}" y="{ly + 82}" class="s" font-size="19" font-weight="500" fill="{INK}">{E(L["greeting"])}</text>')
-    stamp_cx, stamp_cy = lx + 330, ly + 52
+    stamp_cx, stamp_cy = lx + sw - 50, ly + 52
     stamp_op = []
     typing = ''
     for i, (l1, l2) in enumerate(msgs):
@@ -357,31 +364,34 @@ def hero():
         # línea 1 escribe de 5% a 35% del turno, línea 2 de 37% a 62%, se sostiene y se borra al 92%
         k1 = [0, t(.05), t(.35), t(.92), t(.95), 1]
         k2 = [0, t(.37), t(.62), t(.92), t(.95), 1]
-        vals = f'0;0;{lw};{lw};0;0'
+        w1, w2 = line_w(l1), line_w(l2)
+        v1, v2 = f'0;0;{w1:.0f};{w1:.0f};0;0', f'0;0;{w2:.0f};{w2:.0f};0;0'
         kt = lambda ks: ';'.join(f'{k:.4f}' for k in ks)
         op = f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{kt([0, t(.02), t(.05), t(.92), t(.95), 1])}" dur="{m_cyc}s" begin="{ENTER + 1.2}s" repeatCount="indefinite"/>'
-        typing += (f'<clipPath id="t{i}a"><rect x="{lx + 24}" y="{ly + 100}" height="40" width="0">'
-                   f'<animate attributeName="width" values="{vals}" keyTimes="{kt(k1)}" dur="{m_cyc}s" begin="{ENTER + 1.2}s" repeatCount="indefinite"/></rect></clipPath>'
-                   f'<clipPath id="t{i}b"><rect x="{lx + 24}" y="{ly + 140}" height="30" width="0">'
-                   f'<animate attributeName="width" values="{vals}" keyTimes="{kt(k2)}" dur="{m_cyc}s" begin="{ENTER + 1.2}s" repeatCount="indefinite"/></rect></clipPath>'
+        typing += (f'<clipPath id="t{i}a"><rect x="{lx + 24}" y="{ly + l1y - fs - 8}" height="{fs + 16}" width="0">'
+                   f'<animate attributeName="width" values="{v1}" keyTimes="{kt(k1)}" dur="{m_cyc}s" begin="{ENTER + 1.2}s" repeatCount="indefinite"/></rect></clipPath>'
+                   f'<clipPath id="t{i}b"><rect x="{lx + 24}" y="{ly + l2y - fs - 8}" height="{fs + 16}" width="0">'
+                   f'<animate attributeName="width" values="{v2}" keyTimes="{kt(k2)}" dur="{m_cyc}s" begin="{ENTER + 1.2}s" repeatCount="indefinite"/></rect></clipPath>'
                    f'<g opacity="0">{op}'
-                   f'<text x="{lx + 24}" y="{ly + 127}" class="s" font-size="17" fill="{INK}" clip-path="url(#t{i}a)">{E(l1)}</text>'
-                   f'<text x="{lx + 24}" y="{ly + 157}" class="s" font-size="17" fill="{INK}" clip-path="url(#t{i}b)">{E(l2)}</text>'
-                   f'<text x="{lx + 24}" y="{ly + 280}" class="m up" font-size="10" letter-spacing="1.4" fill="{MUTED}">{E(L["counter"])} {i + 1} / {len(msgs)}</text></g>')
+                   f'<text x="{lx + 24}" y="{ly + l1y}" class="s" font-size="{fs}" fill="{INK}" clip-path="url(#t{i}a)">{E(l1)}</text>'
+                   f'<text x="{lx + 24}" y="{ly + l2y}" class="s" font-size="{fs}" fill="{INK}" clip-path="url(#t{i}b)">{E(l2)}</text>'
+                   f'<text x="{lx + 24}" y="{ly + (280 if SHOW_PORTRAIT else 256)}" class="m up" font-size="10" letter-spacing="1.4" fill="{MUTED}">{E(L["counter"])} {i + 1} / {len(msgs)}</text></g>')
         stamp_op += [(t(.62), .35), (t(.66), 1), (t(.92), 1), (t(.95), .35)]
     # caret que sigue la escritura
     caret_x, caret_k, caret_y, caret_yk = [], [], [], []
-    for i in range(len(msgs)):
+    cy1, cy2 = l1y - fs + 2, l2y - fs + 2
+    for i, (l1, l2) in enumerate(msgs):
         a, s = i / len(msgs), 1 / len(msgs)
-        for f, x, y in [(.05, 0, 112), (.35, lw, 112), (.37, 0, 142), (.62, lw, 142), (.92, lw, 142), (.95, 0, 112)]:
+        w1, w2 = round(line_w(l1)), round(line_w(l2))
+        for f, x, y in [(.05, 0, cy1), (.35, w1, cy1), (.37, 0, cy2), (.62, w2, cy2), (.92, w2, cy2), (.95, 0, cy1)]:
             caret_k.append(a + s * f)
             caret_x.append(x)
             caret_y.append(y)
     caret_k = [0] + caret_k + [1]
     caret_x = [0] + caret_x + [0]
-    caret_y = [112] + caret_y + [112]
+    caret_y = [cy1] + caret_y + [cy1]
     kt = ';'.join(f'{k:.4f}' for k in caret_k)
-    typing += (f'<rect x="{lx + 26}" y="{ly}" width="2" height="20" fill="{ACCENT}">'
+    typing += (f'<rect x="{lx + 26}" y="{ly}" width="2" height="{fs + 4}" fill="{ACCENT}">'
                f'<animate attributeName="x" values="{";".join(str(lx + 26 + v) for v in caret_x)}" keyTimes="{kt}" dur="{m_cyc}s" begin="{ENTER + 1.2}s" repeatCount="indefinite"/>'
                f'<animate attributeName="y" values="{";".join(str(ly + v) for v in caret_y)}" keyTimes="{kt}" dur="{m_cyc}s" begin="{ENTER + 1.2}s" repeatCount="indefinite" calcMode="discrete"/>'
                f'<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>')
@@ -419,8 +429,8 @@ def hero():
 <rect width="{W}" height="{H}" fill="{PAGE}"/>
 {name_in}
 {spot_name}
-{portrait_g}
-{spot_photo}
+{portrait_g if SHOW_PORTRAIT else ''}
+{spot_photo if SHOW_PORTRAIT else ''}
 {label}{carousel}
 {intro}
 {letter}
