@@ -33,7 +33,7 @@
 
 <p align="left"><strong>Front-End y Móvil</strong></p>
 <p align="left">
-  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=angular,react,vue,html,css,flutter&theme=light" alt="angular,react,vue,html,css,flutter" /></a>
+  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=angular,react,vue,html,css,tailwind,flutter&theme=light" alt="angular,react,vue,html,css,tailwind,flutter" /></a>
 </p>
 
 <p align="left"><strong>Back-End y Bases de Datos</strong></p>
