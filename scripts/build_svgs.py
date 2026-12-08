@@ -7,6 +7,7 @@ así que las fuentes y la foto van embebidas en base64 y todo se anima con SMIL/
 Uso: python3 scripts/build_svgs.py   (edita los textos en la sección CONTENIDO)
 """
 import base64
+import re
 import textwrap
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -511,13 +512,19 @@ def cert_svg(c, i):
     year, month = c['date']
     title = textwrap.wrap(c['title'], 22)
     stamp_cx, stamp_cy = 252, 50
+    # Logo del emisor (scripts/logos/<emisor>.svg) a la izquierda de su nombre
+    logo_src = (SCRIPTS / 'logos' / f"{c['issuer'].lower()}.svg").read_text()
+    vb = re.search(r'viewBox="([^"]+)"', logo_src).group(1)
+    inner = re.search(r'<svg[^>]*>(.*)</svg>', logo_src, re.S).group(1)
+    logo = f'<svg x="24" y="25" width="32" height="32" viewBox="{vb}">{inner}</svg>'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{E(c['title'])}, {E(c['issuer'])} {E(c['program'])}, {MESES[month - 1]} {year}">
 <title>{E(c['title'])}</title>
 <style>{fonts("Inter", "Poppins", "Plex")}{BASE_CSS}</style>
 <rect width="{w}" height="{h}" rx="14" fill="{PAPER}"/>
 <rect x="8" y="8" width="{w - 16}" height="{h - 16}" rx="9" fill="none" stroke="{INK}" stroke-opacity=".12" stroke-dasharray="3 4"/>
-<text x="24" y="40" class="d up" font-size="15" letter-spacing="0.6" fill="{INK}">{E(c['issuer'])}</text>
-<text x="24" y="58" class="m up" font-size="9.5" letter-spacing="1.3" fill="{MUTED}">{E(c['program'])}</text>
+{logo}
+<text x="66" y="40" class="d up" font-size="15" letter-spacing="0.6" fill="{INK}">{E(c['issuer'])}</text>
+<text x="66" y="56" class="m up" font-size="9.5" letter-spacing="1.3" fill="{MUTED}">{E(c['program'])}</text>
 <g transform="rotate(12 {stamp_cx} {stamp_cy})">
 <g><animateTransform attributeName="transform" type="rotate" from="0 {stamp_cx} {stamp_cy}" to="360 {stamp_cx} {stamp_cy}" dur="{24 + i * 2}s" repeatCount="indefinite"/>
 <circle cx="{stamp_cx}" cy="{stamp_cy}" r="27" fill="none" stroke="{ACCENT}" stroke-width=".9" stroke-dasharray="2 3"/></g>
