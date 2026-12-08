@@ -439,8 +439,12 @@ def project_card(p, i):
 </svg>'''
 
 
-def about_svg():
-    """Sobre mí en Poppins. El texto va en un foreignObject para que el navegador lo acomode en líneas."""
+def about_svg(dark):
+    """Sobre mí en Poppins, sin fondo: una versión para el modo oscuro de GitHub y otra para el claro.
+    El texto va en un foreignObject para que el navegador lo acomode en líneas."""
+    head, body, strong, muted = (('#f2f0ea', '#b5b0a9', '#ffffff', '#8b8580') if dark
+                                 else (INK, '#4a4542', INK, MUTED))
+    line = 'rgba(255,255,255,.14)' if dark else 'rgba(23,20,18,.12)'
     import re
     w, h = 1280, ABOUT_H
     rich = lambda t: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', E(t))
@@ -448,19 +452,18 @@ def about_svg():
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Sobre mí: {E(ABOUT_LEAD)}">
 <title>Sobre mí</title>
 <style>{fonts("Poppins", "Plex")}
-.wrap{{font-family:'Poppins',system-ui,sans-serif;color:{INK};display:flex;gap:64px;padding:44px 44px 0;box-sizing:border-box;width:{w}px;height:{h}px}}
+.wrap{{font-family:'Poppins',system-ui,sans-serif;color:{head};display:flex;gap:64px;padding:24px 4px 0;box-sizing:border-box;width:{w}px;height:{h}px}}
 .lead{{flex:0 0 400px}}
 .lead h2{{margin:0;font-size:33px;line-height:1.22;font-weight:500;letter-spacing:-0.5px}}
 .lead .rule{{width:52px;height:2px;background:{ACCENT};margin:28px 0 18px}}
-.lead .where{{font-family:'Plex',ui-monospace,monospace;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:{MUTED}}}
+.lead .where{{font-family:'Plex',ui-monospace,monospace;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:{muted}}}
 .lead .where i{{font-style:normal;color:{ACCENT}}}
 .body{{flex:1}}
-.body p{{margin:0 0 18px;font-size:16.5px;line-height:1.75;font-weight:300;color:#4a4542}}
-.body b{{font-weight:500;color:{INK}}}
-.body .close{{margin-top:26px;padding-top:20px;border-top:1px solid rgba(23,20,18,.12);font-weight:500;color:{INK};font-size:17px}}
+.body p{{margin:0 0 18px;font-size:16.5px;line-height:1.75;font-weight:300;color:{body}}}
+.body b{{font-weight:500;color:{strong}}}
+.body .close{{margin-top:26px;padding-top:20px;border-top:1px solid {line};font-weight:500;color:{strong};font-size:17px}}
 .emoji{{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}}
 </style>
-<rect width="{w}" height="{h}" rx="18" fill="{PAGE}"/>
 <foreignObject x="0" y="0" width="{w}" height="{h}">
 <div xmlns="http://www.w3.org/1999/xhtml" class="wrap">
 <div class="lead"><h2>{E(ABOUT_LEAD)}</h2><div class="rule"></div><div class="where">Based in <i>/</i> Chiapas, México</div></div>
@@ -497,7 +500,7 @@ def social_svg(label):
 
 def main():
     ASSETS.mkdir(exist_ok=True)
-    out = {'hero.svg': hero(), 'about.svg': about_svg()}
+    out = {'hero.svg': hero(), 'about-dark.svg': about_svg(True), 'about-light.svg': about_svg(False)}
     for i, p in enumerate(PROJECTS):
         out[f'project-{p["slug"]}.svg'] = project_card(p, i)
     for key, (num, text) in LABELS.items():

@@ -4,9 +4,10 @@
 
 <img src="assets/label-sobre-mi.svg" width="100%" alt="Sobre mí" />
 
-<p align="center">
-  <img src="assets/about.svg" width="100%" alt="Me apasiona construir aplicaciones web atractivas y escalables. Me especializo en desarrollo Front-End con React, Angular, Vue y Astro, y estudio Ingeniería en Software en la Universidad Politécnica de Chiapas." />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg" />
+  <img src="assets/about-light.svg" width="100%" alt="Me apasiona construir aplicaciones web atractivas y escalables. Me especializo en desarrollo Front-End con React, Angular, Vue y Astro, y estudio Ingeniería en Software en la Universidad Politécnica de Chiapas." />
+</picture>
 
 <img src="assets/label-proyectos.svg" width="100%" alt="Proyectos" />
 
