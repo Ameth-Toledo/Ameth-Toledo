@@ -43,7 +43,7 @@
 
 <p align="left"><strong>Herramientas</strong></p>
 <p align="left">
-  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=github,linux,npm,arduino,figma,ps&theme=light" alt="github,linux,npm,arduino,figma,ps" /></a><img src="assets/icons/coreldraw.svg" height="48" alt="CorelDRAW" />
+  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=vscode,github,linux,npm,arduino,figma,ps&theme=light" alt="vscode,github,linux,npm,arduino,figma,ps" /></a><img src="assets/icons/coreldraw.svg" height="48" alt="CorelDRAW" />
 </p>
 
 <img src="assets/label-certificaciones.svg" width="100%" alt="Certificaciones" />
